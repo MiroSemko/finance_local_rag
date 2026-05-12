@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-header__title h1 {
+  margin: 0;
+}
+
+.app-header__title p {
+  margin: 4px 0 0;
+  color: #4b5563;
+}
+
+.main-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.main-nav__link {
+  text-decoration: none;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.main-nav__link:hover {
+  background: #e5e7eb;
+}
+
+.main-nav__link.active {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chat {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  border-radius: 8px;
+  padding: 10px;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: #2563eb;
+  color: white;
+}
+
+.bubble.assistant {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+}
+
+.composer input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.composer button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.history {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.history__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.history__search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.history__search input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.history__clear {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.history__clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.history__empty {
+  margin: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  color: #4b5563;
+}
+
+.history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.history__item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.history__item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history__time {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.history__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history__btn {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #f9fafb;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.history__btn--ghost {
+  background: #fff;
+}
+
+.history__question {
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.history__detail {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history__detail-title {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.history__answer {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.history__sources {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #374151;
+  line-height: 1.4;
+}

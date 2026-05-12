@@ -1,0 +1,67 @@
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    container_name: finance-rag-mongodb
+    hostname: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - atlas_db:/data/db
+      - atlas_configdb:/data/configdb
+      - atlas_mongot:/data/mongot
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: finance-rag-ollama
+    restart: unless-stopped
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ./backend
+    container_name: finance-rag-backend
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGO_URI=mongodb://mongodb:27017/?directConnection=true
+      - MONGO_DB_NAME=finance_rag
+      - MONGO_COLLECTION=chunks
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_MODEL=mistral
+      - EMBEDDING_MODEL=nomic-embed-text
+      - TOP_K=6
+      - DATASET_DIR=/app/data
+    volumes:
+      - ./dataset:/app/data:ro
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: finance-rag-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+
+volumes:
+  atlas_db:
+  atlas_configdb:
+  atlas_mongot:
+  ollama_data:
