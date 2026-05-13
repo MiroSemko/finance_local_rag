@@ -1,5 +1,7 @@
 # Local Finance RAG (Apple 10-K)
 
+![Screenshot of the chat UI: question, answer with citations, and sources](docs/finance_rag.png)
+
 React UI, Express API, MongoDB Atlas Local (vector search), Ollama for embeddings + generation.
 
 **Requires:** Docker Desktop, Node 20+ for local dev.
